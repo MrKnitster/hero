@@ -117,22 +117,29 @@ footer a{color:#e8d7a8}
 .play:hover,.play:focus-visible{transform:scale(1.08);background:#8a1e1ce6;outline:none}
 .play svg{width:28px;height:28px;margin-left:4px;fill:#f3ead2}
 .playing .play{display:none}
+.snd{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid #f3ead299;background:#0c0f26b3;cursor:pointer;display:none;place-items:center;padding:0}
+.playing .snd{display:grid}
+.snd:hover,.snd:focus-visible{background:#8a1e1ce6;outline:none}
+.snd svg{width:22px;height:22px;fill:#f3ead2}
+.snd .off{display:none}.snd.muted .on{display:none}.snd.muted .off{display:inline}
 .reel figcaption{text-align:center;margin-top:12px;font-size:15px;color:#e3dbef}
 .reel figcaption b{display:block;font-family:Cinzel,Georgia,serif;color:#f3ead2;font-size:16px;font-weight:600}
 @media(max-width:760px){.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 2px 14px;justify-content:flex-start}
 .reel figure{flex:0 0 min(62vw,240px);scroll-snap-align:center}}
 </style>
 <h2>See it in action</h2>
-<p class="kicker">Three short clips from the game, with its own music. Tap to play; the sound starts off, so turn it up.</p>
+<p class="kicker">Three short clips from the game, with its own music. Tap one to play it, with sound; the speaker button in its corner turns the sound off and on.</p>
 <div class="reel" aria-label="Preview clips; scroll sideways for more">
-<figure><div class="clip"><video src="previews/preview-1.mp4" poster="previews/poster-1.jpg" preload="none" playsinline muted></video><button class="play" aria-label="Play: Highgate and the open road"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button></div><figcaption><b>The open road</b>Highgate, its folk, and the world beyond the walls</figcaption></figure>
-<figure><div class="clip"><video src="previews/preview-2.mp4" poster="previews/poster-2.jpg" preload="none" playsinline muted></video><button class="play" aria-label="Play: Spells and battle"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button></div><figcaption><b>Spells and battle</b>Fireball, Sleep, and the monsters of the wild</figcaption></figure>
-<figure><div class="clip"><video src="previews/preview-3.mp4" poster="previews/poster-3.jpg" preload="none" playsinline muted></video><button class="play" aria-label="Play: The Plane of Air"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button></div><figcaption><b>The Plane of Air</b>Islands in the sky, wind streams and roving gusts</figcaption></figure>
+<figure><div class="clip"><video src="previews/preview-1.mp4" poster="previews/poster-1.jpg" preload="none" playsinline muted></video><button class="play" aria-label="Play: Highgate and the open road"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><button class="snd" aria-label="Sound off"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.8 5.7a9 9 0 0 1 0 12.6l-1.4-1.4a7 7 0 0 0 0-9.8z"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.3 9.7l1.4-1.4 2.3 2.3 2.3-2.3 1.4 1.4-2.3 2.3 2.3 2.3-1.4 1.4-2.3-2.3-2.3 2.3-1.4-1.4 2.3-2.3z"/></svg></button></div><figcaption><b>The open road</b>Highgate, its folk, and the world beyond the walls</figcaption></figure>
+<figure><div class="clip"><video src="previews/preview-2.mp4" poster="previews/poster-2.jpg" preload="none" playsinline muted></video><button class="play" aria-label="Play: Spells and battle"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><button class="snd" aria-label="Sound off"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.8 5.7a9 9 0 0 1 0 12.6l-1.4-1.4a7 7 0 0 0 0-9.8z"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.3 9.7l1.4-1.4 2.3 2.3 2.3-2.3 1.4 1.4-2.3 2.3 2.3 2.3-1.4 1.4-2.3-2.3-2.3 2.3-1.4-1.4 2.3-2.3z"/></svg></button></div><figcaption><b>Spells and battle</b>Fireball, Sleep, and the monsters of the wild</figcaption></figure>
+<figure><div class="clip"><video src="previews/preview-3.mp4" poster="previews/poster-3.jpg" preload="none" playsinline muted></video><button class="play" aria-label="Play: The Plane of Air"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><button class="snd" aria-label="Sound off"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.8 5.7a9 9 0 0 1 0 12.6l-1.4-1.4a7 7 0 0 0 0-9.8z"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.3 9.7l1.4-1.4 2.3 2.3 2.3-2.3 1.4 1.4-2.3 2.3 2.3 2.3-1.4 1.4-2.3-2.3-2.3 2.3-1.4-1.4 2.3-2.3z"/></svg></button></div><figcaption><b>The Plane of Air</b>Islands in the sky, wind streams and roving gusts</figcaption></figure>
 </div>
 <script>
-{const vids=[...document.querySelectorAll('.reel video')];
-document.querySelectorAll('.reel .play').forEach((b,i)=>b.addEventListener('click',()=>{const v=vids[i];vids.forEach(o=>{if(o!==v)o.pause()});v.controls=true;b.parentNode.classList.add('playing');v.play().catch(()=>{})}));
-vids.forEach(v=>v.addEventListener('play',()=>vids.forEach(o=>{if(o!==v)o.pause()})));}
+{const vids=[...document.querySelectorAll('.reel video')],snds=[...document.querySelectorAll('.reel .snd')];
+const show=i=>{const m=vids[i].muted;snds[i].classList.toggle('muted',m);snds[i].setAttribute('aria-label',m?'Sound on':'Sound off')};
+document.querySelectorAll('.reel .play').forEach((b,i)=>b.addEventListener('click',()=>{const v=vids[i];vids.forEach(o=>{if(o!==v)o.pause()});v.controls=true;v.muted=false;show(i);b.parentNode.classList.add('playing');v.play().catch(()=>{v.muted=true;show(i);v.play().catch(()=>{})})}));
+snds.forEach((b,i)=>b.addEventListener('click',()=>{vids[i].muted=!vids[i].muted;show(i)}));
+vids.forEach((v,i)=>{v.addEventListener('volumechange',()=>show(i));v.addEventListener('play',()=>vids.forEach(o=>{if(o!==v)o.pause()}))});}
 </script>
 </div></section>
 
