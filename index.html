@@ -104,6 +104,38 @@ footer a{color:#e8d7a8}
 </div>
 </div></header>
 
+<section id="previews" class="films"><div class="wrap">
+<style>
+.films{background:linear-gradient(#2a1c4e,#1a1540);color:#f3ead2;border-bottom:0;padding:8px 0 60px}
+.films h2{color:var(--gold)}
+.films .kicker{color:#c9bfdc}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,240px));justify-content:center;gap:26px}
+.reel figure{margin:0}
+.clip{position:relative;border-radius:26px;border:6px solid #08091a;background:#08091a;box-shadow:0 18px 40px #0009;overflow:hidden;aspect-ratio:540/1170}
+.clip video{display:block;width:100%;height:100%;object-fit:cover;background:#08091a}
+.play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:2px solid #f3ead2cc;background:#0c0f26b3;cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .15s}
+.play:hover,.play:focus-visible{transform:scale(1.08);background:#8a1e1ce6;outline:none}
+.play svg{width:28px;height:28px;margin-left:4px;fill:#f3ead2}
+.playing .play{display:none}
+.reel figcaption{text-align:center;margin-top:12px;font-size:15px;color:#e3dbef}
+.reel figcaption b{display:block;font-family:Cinzel,Georgia,serif;color:#f3ead2;font-size:16px;font-weight:600}
+@media(max-width:760px){.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 2px 14px;justify-content:flex-start}
+.reel figure{flex:0 0 min(62vw,240px);scroll-snap-align:center}}
+</style>
+<h2>See it in action</h2>
+<p class="kicker">Three short clips from the game, with its own music. Tap to play; the sound starts off, so turn it up.</p>
+<div class="reel" aria-label="Preview clips; scroll sideways for more">
+<figure><div class="clip"><video src="previews/preview-1.mp4" poster="previews/poster-1.jpg" preload="none" playsinline muted></video><button class="play" aria-label="Play: Highgate and the open road"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button></div><figcaption><b>The open road</b>Highgate, its folk, and the world beyond the walls</figcaption></figure>
+<figure><div class="clip"><video src="previews/preview-2.mp4" poster="previews/poster-2.jpg" preload="none" playsinline muted></video><button class="play" aria-label="Play: Spells and battle"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button></div><figcaption><b>Spells and battle</b>Fireball, Sleep, and the monsters of the wild</figcaption></figure>
+<figure><div class="clip"><video src="previews/preview-3.mp4" poster="previews/poster-3.jpg" preload="none" playsinline muted></video><button class="play" aria-label="Play: The Plane of Air"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button></div><figcaption><b>The Plane of Air</b>Islands in the sky, wind streams and roving gusts</figcaption></figure>
+</div>
+<script>
+{const vids=[...document.querySelectorAll('.reel video')];
+document.querySelectorAll('.reel .play').forEach((b,i)=>b.addEventListener('click',()=>{const v=vids[i];vids.forEach(o=>{if(o!==v)o.pause()});v.controls=true;b.parentNode.classList.add('playing');v.play().catch(()=>{})}));
+vids.forEach(v=>v.addEventListener('play',()=>vids.forEach(o=>{if(o!==v)o.pause()})));}
+</script>
+</div></section>
+
 <section id="game"><div class="wrap">
 <h2>The game</h2>
 <p class="kicker">Long ago the Rending tore the walls between Valdoren and the planes beyond. The Gryphon King bound them again with six regalia, then climbed into the Astral Plane to hold the seal. Ages passed. Now the seal is failing, and an old prophecy names thee: the Hero who will recover the Gryphon King.</p>
